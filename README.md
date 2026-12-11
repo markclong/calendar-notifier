@@ -8,6 +8,18 @@ macOS menu bar app that covers every screen with a hard-to-miss alert before mee
 - Menu bar shows the next meeting countdown and today's meetings.
 - Warns in the menu bar if calendar access is lost, the Google calendar disappears, or it stops syncing.
 
+## Screenshots
+
+10 minutes before:
+
+![10-minute alert](docs/screenshots/alert-10min.png)
+
+2 minutes before (background pulses red):
+
+![2-minute alert](docs/screenshots/alert-2min.png)
+
+Dummy meetings. The overlay covers every monitor and dims whatever is behind it.
+
 ## How it gets meetings
 
 Reads macOS Calendar data through EventKit. Add your Google account in
@@ -40,3 +52,5 @@ Allow calendar access on first launch. Use "Launch at login" in the menu to star
 - `open -a MeetingAlarm --args --dump` writes the next 24h of events and filter decisions to
   `~/Library/Logs/MeetingAlarm/dump.txt`, then quits.
 - `open -a MeetingAlarm --args --test` shows a test alert on launch.
+- `swift build && .build/debug/MeetingAlarm --screenshots docs/screenshots` regenerates the README images
+  from the real overlay view with dummy meetings.

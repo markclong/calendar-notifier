@@ -99,7 +99,13 @@ struct OverlayView: View {
         TimelineView(.animation(minimumInterval: 1.0 / 30)) { ctx in
             let now = ctx.date
             let pulse = urgent ? (sin(now.timeIntervalSinceReferenceDate * .pi * 1.5) + 1) / 2 : 0
+            content(now: now, pulse: pulse)
+        }
+        .ignoresSafeArea()
+    }
 
+    /// One frame of the overlay. Also used to render README screenshots.
+    func content(now: Date, pulse: Double) -> some View {
             ZStack {
                 Color.black.opacity(0.82)
                 Color.red.opacity(0.35 * pulse)
@@ -140,8 +146,6 @@ struct OverlayView: View {
                 .padding(60)
                 .frame(maxWidth: 1200)
             }
-        }
-        .ignoresSafeArea()
     }
 
     private func countdown(now: Date) -> String {
